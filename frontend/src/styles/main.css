@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f6f8fa; }
+.header { display:flex; justify-content:space-between; padding:12px 20px; background:#0b5cff; color:white; }
+.app { max-width:1100px; margin:20px auto; padding:10px; }
+.login-card { background:white; padding:20px; max-width:360px; margin:80px auto; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.08); }
+input, textarea { width:100%; padding:8px; margin:6px 0; border-radius:4px; border:1px solid #ddd; }
+button { padding:8px 12px; border-radius:4px; border:none; background:#0b5cff; color:white; cursor:pointer; }
+.leads-list { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:12px; margin-top:12px; }
+.lead-card { background:white; padding:10px; border-radius:6px; box-shadow:0 2px 6px rgba(0,0,0,0.04); }
+.activity-row { background: #fff; padding:8px; margin-bottom:8px; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.03); }
