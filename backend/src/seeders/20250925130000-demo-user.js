@@ -1,20 +1,19 @@
-"use strict";
-const bcrypt = require("bcryptjs");
-
+'use strict';
+const bcrypt = require('bcryptjs');
 module.exports = {
-  async up(queryInterface, Sequelize) {
-    await queryInterface.bulkInsert("Users", [
+  up: async (queryInterface, Sequelize) => {
+    const passwordHash = await bcrypt.hash('password123', 10);
+    await queryInterface.bulkInsert('Users', [
       {
-        name: "Admin User",
-        email: "admin@example.com",
-        password: await bcrypt.hash("password123", 10),
+        name: 'Admin User',
+        email: 'admin@example.com',
+        password: passwordHash,
         createdAt: new Date(),
         updatedAt: new Date(),
       },
     ]);
   },
-
-  async down(queryInterface, Sequelize) {
-    await queryInterface.bulkDelete("Users", null, {});
+  down: async (queryInterface, Sequelize) => {
+    await queryInterface.bulkDelete('Users', null, {});
   },
 };

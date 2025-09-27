@@ -5,7 +5,7 @@ module.exports = {
     username: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || 'root',
     database: process.env.DB_NAME || 'crm',
-    host: process.env.DB_HOST || '127.0.0.1',
+    host: process.env.DB_HOST || 'db',  // <-- important for Docker
     dialect: 'mysql',
     logging: false
   },
@@ -13,7 +13,7 @@ module.exports = {
     username: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || 'root',
     database: process.env.DB_NAME || 'crm_test',
-    host: process.env.DB_HOST || '127.0.0.1',
+    host: process.env.DB_HOST || 'db',  // <-- important for Docker
     dialect: 'mysql',
     logging: false
   },

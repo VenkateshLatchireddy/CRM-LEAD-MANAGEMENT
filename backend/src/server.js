@@ -1,19 +1,27 @@
 require('dotenv').config();
-const http = require('http');
 const app = require('./app');
-const { initSocket } = require('./config/socket');
-
-const server = http.createServer(app);
-const io = initSocket(server); // attaches socket to server
+const { sequelize } = require('./config/db');
 
 const PORT = process.env.PORT || 5000;
-server.listen(PORT, () => {
-  console.log(`Backend listening on ${PORT}`);
-});
 
+const startServer = async () => {
+  let connected = false;
 
-const { sequelize } = require('./models');
+  // Retry until DB is ready
+  while (!connected) {
+    try {
+      await sequelize.authenticate();
+      console.log('DB connected successfully');
+      connected = true;
+    } catch (err) {
+      console.log('DB connection failed, retrying in 3 seconds...');
+      await new Promise(r => setTimeout(r, 3000));
+    }
+  }
 
-sequelize.sync({ force: true }).then(() => {
-  console.log('Database & tables created!');
-});
+  app.listen(PORT, () => {
+    console.log(`Backend listening on ${PORT}`);
+  });
+};
+
+startServer();
